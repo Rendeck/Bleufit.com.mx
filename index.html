@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bleufit</title>
+
+  <!-- Fuente profesional -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- Iconos -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0a0a0a;
+      color: #ebebf3;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(10,10,10,0.95);
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    nav .logo img {
+      height: 70px;
+      width: auto;
+      border-radius: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav ul li {
+      margin-left: 1.5rem;
+    }
+
+    nav ul li a {
+      color: #ecf0f1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #3498db;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .video-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #videoFondo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .contenido-header {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 2rem;
+    }
+
+    .contenido-header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    .contenido-header span {
+      color: #3498db;
+    }
+
+    .contenido-header p {
+      font-size: 1.2rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .btn {
+      background-color: #3498db;
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background-color: #2980b9;
+    }
+
+    /* ===== SERVICIOS ===== */
+    #servicios {
+      padding: 6rem 2rem;
+      text-align: center;
+      background: linear-gradient(180deg, #0a0a0a, #111);
+    }
+
+    #servicios h2 {
+      color: #3498db;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .servicios-grid-glass {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .servicio-glass {
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .servicio-glass:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px rgba(52,152,219,0.3);
+    }
+
+    .servicio-glass i {
+      font-size: 2.5rem;
+      color: #3498db;
+      margin-bottom: 1rem;
+    }
+
+    .servicio-glass h3 {
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ===== PLANES ===== */
+    #planes {
+      background: #0b0b0b;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    #planes h2 {
+      color: #3498db;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .planes-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .plan {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      width: 300px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .plan:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px rgba(52,152,219,0.3);
+    }
+
+    .plan h3 {
+      color: #3498db;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .plan p {
+      color: #ccc;
+      margin-bottom: 1rem;
+    }
+
+    .plan .precio {
+      font-size: 2rem;
+      color: #fff;
+      margin: 1rem 0;
+    }
+
+    .plan button {
+      background: #3498db;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .plan button:hover {
+      background: #2980b9;
+    }
+
+    /* ===== GALERÍA CON MOVIMIENTO ===== */
+    #galeria {
+      text-align: center;
+      padding: 5rem 2rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0a0a0a, #111);
+    }
+
+    #galeria h2 {
+      font-size: 2.5rem;
+      color: #3498db;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+
+    .galeria-carrusel {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .galeria-track {
+      display: flex;
+      gap: 1.5rem;
+      animation: galeriaScroll 30s linear infinite;
+    }
+
+    .galeria-carrusel img {
+      width: 340px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .galeria-carrusel img:hover {
+      transform: scale(1.08);
+      filter: brightness(1.2);
+      box-shadow: 0 0 25px rgba(52, 152, 219, 0.5);
+    }
+
+    @keyframes galeriaScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== CONTACTO ===== */
+    #contacto {
+      padding: 5rem 2rem;
+      text-align: center;
+      background-color: #0b0b0b;
+    }
+
+    #contacto h2 {
+      color: #3498db;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    #contacto p {
+      color: #ccc;
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #070707;
+      padding: 2rem;
+      text-align: center;
+      color: #bbb;
+    }
+
+    /* ===== WHATSAPP ===== */
+    .whatsapp-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .whatsapp-button img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .whatsapp-button img:hover {
+      transform: scale(1.1);
+    }
+
+    /* ===== POPUP ===== */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 1001;
+    }
+
+    .popup-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #070606;
+      width: 90%;
+      max-width: 400px;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .start-chat {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #25D366;
+      color: #141414;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .start-chat:hover {
+      background-color: #1ebe57;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media screen and (max-width: 768px) {
+      .menu-toggle { display: block; }
+      nav ul {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #070707;
+        flex-direction: column;
+        display: none;
+      }
+      nav ul.show { display: flex; }
+      nav ul li { margin: 1rem 0; text-align: center; }
+      .galeria-carrusel img { width: 260px; height: 180px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav>
+    <a href="#inicio" class="logo">
+      <img src="img/WhatsApp Image 2024-09-06 at 10.29.09 PM.jpeg" alt="Fitness Pro">
+    </a>
+
+    <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER -->
+  <header id="inicio">
+    <div class="video-container">
+      <video autoplay muted loop id="videoFondo">
+        <source src="video/1116198_Exersice_Woman_1920x1080.mp4" type="video/mp4">
+      </video>
+      <div class="overlay"></div>
+    </div>
+    <div class="contenido-header">
+      <h1>Bienvenido a <span>Bleufit</span></h1>
+      <p>Tu camino hacia una vida más saludable comienza aquí.</p>
+      <a href="#servicios" class="btn">Descubre más</a>
+    </div>
+  </header>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <h2>Nuestros Servicios</h2>
+    <div class="servicios-grid-glass">
+      <div class="servicio-glass">
+        <i class="fas fa-dumbbell"></i>
+        <h3>Entrenamiento Personalizado</h3>
+        <p>Planes adaptados a tus necesidades y objetivos.</p>
+      </div>
+      <div class="servicio-glass">
+        <i class="fas fa-users"></i>
+        <h3>Clases Grupales</h3>
+        <p>Entrena con energía y motivación en equipo.</p>
+      </div>
+      <div class="servicio-glass">
+        <i class="fas fa-apple-alt"></i>
+        <h3>Nutrición Deportiva</h3>
+        <p>Guía alimenticia para maximizar tus resultados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section id="planes">
+    <h2>Planes y Tarifas</h2>
+    <div class="planes-container">
+      <div class="plan">
+        <h3>Plan Básico</h3>
+        <p>Acceso a todas las máquinas y áreas comunes.</p>
+        <p class="precio">$399 / mes</p>
+        <button>Inscribirme</button>
+      </div>
+      <div class="plan">
+        <h3>Plan Premium</h3>
+        <p>Incluye clases grupales y asesoramiento nutricional.</p>
+        <p class="precio">$699 / mes</p>
+        <button>Inscribirme</button>
+      </div>
+      <div class="plan">
+        <h3>Plan Élite</h3>
+        <p>Entrenamiento personalizado y seguimiento 24/7.</p>
+        <p class="precio">$999 / mes</p>
+        <button>Inscribirme</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA ANIMADA -->
+  <section id="galeria">
+    <h2>Galería</h2>
+    <div class="galeria-carrusel">
+      <div class="galeria-track">
+        <img src="img/female-bodybuilder-training-biceps-with-dumbbells.jpg" alt="Entrenamiento 1" />
+        <img src="img/fitnesswoman-posing-gym.jpg" alt="Entrenamiento 2" />
+        <img src="img/low-angle-view-unrecognizable-muscular-build-man-preparing-lifting-barbell-health-club.jpg" alt="Entrenamiento 3" />
+        <img src="img/retrato-corporal-completo-de-un-hombre-atletico-sin-camisa-haciendo-ejercicios-de-biceps-con-pesas-en-un-club-de-gimnasia.jpg" alt="Entrenamiento 4" />
+        <img src="img/mujer-sosteniendo-pesas-cerca-de-pesas.jpg" alt="Entrenamiento 5" />
+        <!-- Duplicadas para efecto infinito -->
+        <img src="img/female-bodybuilder-training-biceps-with-dumbbells.jpg" alt="Entrenamiento 1" />
+        <img src="img/fitnesswoman-posing-gym.jpg" alt="Entrenamiento 2" />
+        <img src="img/low-angle-view-unrecognizable-muscular-build-man-preparing-lifting-barbell-health-club.jpg" alt="Entrenamiento 3" />
+        <img src="img/young-sportive-woman-doing-squats-with-barbell.jpg" alt="Entrenamiento 4" />
+        <img src="img/man-training-gym-with-barbell.jpg" alt="Entrenamiento 5" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2>Contáctanos</h2>
+    <p>¿Listo para comenzar tu transformación? Escríbenos y da el primer paso hacia tu mejor versión.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Bleufit. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- WHATSAPP -->
+  <div class="whatsapp-container">
+    <a href="#" class="whatsapp-button" id="whatsappButton">
+      <img src="img/whatsapp (1).png" alt="WhatsApp">
+    </a>
+  </div>
+
+  <!-- POPUP -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-content">
+      <span class="close-btn" id="closeBtn">&times;</span>
+      <h2>Contacto por WhatsApp</h2>
+      <p>Estamos disponibles para atenderte de lunes a viernes, de 9:00 AM a 6:00 PM.</p>
+      <p>Tiempo de respuesta estimado: 15 minutos.</p>
+      <a href="https://wa.me/7225019013?text=Hola%2C%20quiero%20más%20información%20sobre%20Fitness%20Pro." target="_blank" class="start-chat">Iniciar Chat</a>
+    </div>
+  </div>
+
+  <script>
+    // Menú responsive
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+
+    // Popup WhatsApp
+    const whatsappButton = document.getElementById("whatsappButton");
+    const popupOverlay = document.getElementById("popupOverlay");
+    const closeBtn = document.getElementById("closeBtn");
+
+    whatsappButton.addEventListener("click", (e) => {
+      e.preventDefault();
+      popupOverlay.style.display = "block";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      popupOverlay.style.display = "none";
+    });
+
+    popupOverlay.addEventListener("click", (e) => {
+      if (e.target === popupOverlay) popupOverlay.style.display = "none";
+    });
+  </script>
+</body>
+</html>
